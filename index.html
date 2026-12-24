@@ -173,4 +173,45 @@ function all(){document.querySelectorAll('.page select').forEach(fit);}
 document.addEventListener('change',function(e){if(e.target.matches('.page select'))fit(e.target);});
 window.addEventListener('load',all);window.addEventListener('beforeprint',all);
 })();
-</script></body></html>
+</script>
+<style>
+@page { size:A4 portrait; margin:7mm 9mm 5mm 9mm; }
+.ptext { display:none; }
+
+@media screen {
+  .page input[type=text], .page select { height:7mm !important; line-height:1.4 !important; }
+}
+
+@media print {
+  .page { width:236mm !important; height:350mm !important; zoom:0.81 !important; margin:0 !important; }
+
+  /* print typed values as normal text so nothing is cut */
+  .page input[type=text], .page select { display:none !important; }
+  .page .p, .page .cc { overflow:visible !important; }
+  .page .cc { padding-bottom:0.9mm !important; }
+  .ptext {
+    display:block; position:relative; top:-0.8mm;
+    min-height:4.8mm; line-height:1.2; padding-left:1mm;
+    white-space:nowrap; overflow:visible;
+    font-family:'Noto Sans Kannada','Liberation Serif',serif; font-weight:normal;
+  }
+}
+</style>
+<script>
+window.addEventListener('beforeprint', function(){
+  document.querySelectorAll('.page input[type=text], .page select').forEach(function(el){
+    var s = el.nextElementSibling;
+    if (!s || !s.classList.contains('ptext')) {
+      s = document.createElement('span');
+      s.className = 'ptext';
+      el.after(s);
+    }
+    s.textContent = el.tagName === 'SELECT'
+      ? (el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : '')
+      : el.value;
+    s.style.fontSize = el.style.fontSize || '13pt';
+    s.style.borderBottom = el.style.borderBottom;
+  });
+});
+</script>
+</body></html>
