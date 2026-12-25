@@ -214,8 +214,7 @@ window.addEventListener('beforeprint', function(){
   });
 });
 </script>
-
-  <!-- ===== MOBILE A4 PDF FIX: paste just above </body> ===== -->
+<!-- ===== MOBILE A4 PDF FIX: paste just above </body> ===== -->
 <link href="https://fonts.googleapis.com/css2?family=Tinos:wght@400;700&family=Arimo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -238,7 +237,18 @@ body,.en,.e1,.e2,.e2 b{font-family:'Liberation Serif','Times New Roman','Tinos',
 (function(){
 var btn=document.createElement('button');
 btn.type='button';btn.className='print-btn';btn.textContent='Download A4 PDF (Mobile)';
-document.querySelector('.print-btn').after(btn);
+var desk=document.querySelector('.print-btn');
+function row(b,note){
+  var d=document.createElement('div');d.className='no-print';
+  d.style.cssText='text-align:center;margin:0 0 10px';
+  b.style.cssText='display:inline-block;margin:0 8px 0 0;vertical-align:middle';
+  var t=document.createElement('small');t.textContent=note;
+  t.style.cssText='font:13px Arial,sans-serif;color:#555;vertical-align:middle';
+  d.append(b,t);return d;
+}
+var deskRow=document.createElement('div');desk.before(deskRow);
+var r1=row(desk,'For desktop');deskRow.replaceWith(r1);
+r1.after(row(btn,'For mobile'));
 
 btn.onclick=async function(){
   var copy;btn.disabled=true;btn.textContent='Making PDF…';
