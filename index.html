@@ -236,19 +236,8 @@ body,.en,.e1,.e2,.e2 b{font-family:'Liberation Serif','Times New Roman','Tinos',
 <script>
 (function(){
 var btn=document.createElement('button');
-btn.type='button';btn.className='print-btn';btn.textContent='Download A4 PDF (Mobile)';
-var desk=document.querySelector('.print-btn');
-function row(b,note){
-  var d=document.createElement('div');d.className='no-print';
-  d.style.cssText='text-align:center;margin:0 0 10px';
-  b.style.cssText='display:inline-block;margin:0 8px 0 0;vertical-align:middle';
-  var t=document.createElement('small');t.textContent=note;
-  t.style.cssText='font:13px Arial,sans-serif;color:#555;vertical-align:middle';
-  d.append(b,t);return d;
-}
-var deskRow=document.createElement('div');desk.before(deskRow);
-var r1=row(desk,'For desktop');deskRow.replaceWith(r1);
-r1.after(row(btn,'For mobile'));
+btn.type='button';btn.className='print-btn';btn.textContent='Download A4 PDF';
+document.querySelector('.print-btn').after(btn);
 
 btn.onclick=async function(){
   var b=this,label=b.textContent,copy;b.disabled=true;b.textContent='Making PDF…';
@@ -298,10 +287,8 @@ btn.onclick=async function(){
     b.disabled=false;b.textContent=label;
   }
 };
-/* desktop button makes the same A4 PDF */
-desk.removeAttribute('onclick');
-desk.textContent='Download A4 PDF';
-desk.onclick=btn.onclick;
+/* show only this one button */
+var old=document.querySelector('.print-btn');old.remove();
 })();
 </script>
 <!-- ===== END MOBILE FIX ===== -->
