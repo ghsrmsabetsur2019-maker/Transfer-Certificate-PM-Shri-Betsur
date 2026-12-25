@@ -251,7 +251,7 @@ var r1=row(desk,'For desktop');deskRow.replaceWith(r1);
 r1.after(row(btn,'For mobile'));
 
 btn.onclick=async function(){
-  var copy;btn.disabled=true;btn.textContent='Making PDF…';
+  var b=this,label=b.textContent,copy;b.disabled=true;b.textContent='Making PDF…';
   try{
     var page=document.querySelector('.page');
     copy=page.cloneNode(true);copy.classList.add('pdf');
@@ -295,9 +295,13 @@ btn.onclick=async function(){
     alert('Could not make the PDF. Check your internet connection and try again.\n'+err.message);
   }finally{
     if(copy)copy.remove();
-    btn.disabled=false;btn.textContent='Download A4 PDF (Mobile)';
+    b.disabled=false;b.textContent=label;
   }
 };
+/* desktop button makes the same A4 PDF */
+desk.removeAttribute('onclick');
+desk.textContent='Download A4 PDF';
+desk.onclick=btn.onclick;
 })();
 </script>
 <!-- ===== END MOBILE FIX ===== -->
